@@ -24,6 +24,30 @@
           "value": "取一个等价关系为离散关系，另一个为不可分关系，即得到 Marcus 对 Hadamard 不等式的积和式类比。定理 4.1 将这个全称矩阵不等式作为 Malkoun 的树振幅猜想 C 的充分条件。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero dimension there is one empty permutation in each group and in their intersection. The double sum has one term and both empty products equal one. At dimension one both groups are singleton and Hermitian symmetry gives equality.",
+        "correspondence": {
+          "conclusion": "The real part of the complex double sum is at least the cardinality of the subgroup intersection times the product of the real diagonal entries. Hermitian symmetry identifies those real entries with the diagonal entries in the manuscript.",
+          "correspondence": "Relabel paper index i by the element of Fin n with value i−1. This transports the equivalence relations, the subgroups and their intersection, the two permutation sums, and the product over the index set. Lean writes the bound as right-hand side ≤ real part.",
+          "definitions": "The stabilizer of the quotient projection consists of the permutations preserving each equivalence class. The finite sums range over those full subgroups and multiply the entries indexed by their two images of each index.",
+          "hypotheses": "Choose two independent equivalence relations on the same finite index set and a complex Hermitian positive semidefinite matrix on that set. The two Lean implications impose the matrix hypotheses for each such choice.",
+          "reviewer": "site-review-mCURFKc5oPOffcGlnc3UZyYJX91KjfPvVk9CNNkCXR4",
+          "scope": "The target is the positive universal assertion of Conjecture D. Proposition 4.2 covers comparable relations. Theorem 4.1 treats the full conjecture as sufficient for Conjecture C. The later TrureTuring theorem provides a separate refutation of the full assertion.",
+          "source_statement": "Joseph Malkoun states the unrestricted matrix inequality in arXiv:2508.13472v3, §4, Conjecture D, pp. 9–10. The frozen manuscript asks whether the same inequality holds for every choice of the given data."
+        },
+        "dependencies": "The frozen proposition uses Mathlib for finite permutations, the quotient-map stabilizer, finite sums and products, and Hermitian positive semidefinite matrices. The cited refutation is imported by the separate Solution.lean.",
+        "domains": "The dimension ranges over natural numbers. Setoid (Fin n) ranges over all equivalence relations on the finite matrix index set. Each corresponding group is a subgroup of Equiv.Perm (Fin n), and H is complex and square.",
+        "evidence": {
+          "audit_sha256": "ec35662589b87b42b4f188f0da9789530e5e8a67c7741a4564afcd6eaf6c819e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9826fc63e7a7ccb4290c323a531a1461a0afa6f4b98ee2275225314fb99b9c68"
+        },
+        "nonvacuity": "For any dimension and any pair of equivalence relations the identity matrix is Hermitian positive semidefinite. The identity permutation belongs to both subgroups, including at dimension zero.",
+        "preparer": "site-publication-0df61e154ba5a32f1a7c720b4935a2efec5395c3",
+        "reviewer": "site-review-mCURFKc5oPOffcGlnc3UZyYJX91KjfPvVk9CNNkCXR4",
+        "source_sha256": "f242300984849fd3bd4a5fa4f88d6346f20dea2d80ff5e87a89112ae8da587e0",
+        "target_digest": "0dc9ff793105342690ae625759a8ba2258c697260e334bfadfb95c91da8d6112"
+      },
       "source": {
         "authors": [
           "Joseph Malkoun"
@@ -34,7 +58,7 @@
         "revision": "0df61e154ba5a32f1a7c720b4935a2efec5395c3",
         "sha256": "f242300984849fd3bd4a5fa4f88d6346f20dea2d80ff5e87a89112ae8da587e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0dc9ff793105342690ae625759a8ba2258c697260e334bfadfb95c91da8d6112"
     }
   }
