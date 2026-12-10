@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a nonnegative integer and let $\\sim_1,\\sim_2$ be two equivalence relations on $[n]=\\{1,\\ldots,n\\}$.",
+      "id": "index-and-relations",
+      "lean_fragment": "∀ (n : ℕ) (r₁ r₂ : Setoid (Fin n)) (H : Matrix (Fin n) (Fin n) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j=1,2$, let $P_j$ be the group of all permutations $\\sigma$ of $[n]$ such that $\\sigma(i)\\sim_j i$ for every $i\\in[n]$.",
+      "id": "class-preserving-permutations",
+      "lean_fragment": "(MulAction.stabilizer (DomMulAct (Equiv.Perm (Fin n))) (Quotient.mk r)).unop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a complex Hermitian positive semidefinite $n\\times n$ matrix $H$, define",
+      "id": "matrix-hypotheses",
+      "lean_fragment": "H.IsHermitian → H.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$f_{\\sim_1,\\sim_2}(H)=\\sum_{\\sigma_1\\in P_1}\\sum_{\\sigma_2\\in P_2}\\prod_{i=1}^n H_{\\sigma_1(i),\\sigma_2(i)}.$$",
+      "id": "double-permutation-sum",
+      "lean_fragment": "exact ∑ σ : P, ∑ τ : Q, ∏ i, H (σ.val i) (τ.val i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{Re}\\bigl(f_{\\sim_1,\\sim_2}(H)\\bigr)\\ge |P_1\\cap P_2|\\prod_{i=1}^n H_{ii}.$$",
+      "id": "real-lower-bound",
+      "lean_fragment": "      (Nat.card ↥(MalkounConjectureD.classPreserving r₁ ⊓\n        MalkounConjectureD.classPreserving r₂) : ℝ) * (∏ i, (H i i).re) ≤\n        (MalkounConjectureD.crossSum (MalkounConjectureD.classPreserving r₁)\n          (MalkounConjectureD.classPreserving r₂) H).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The diagonal entries $H_{ii}$ are real by Hermitian symmetry. For $n=0$, the index set is empty, each group consists of the identity permutation, and each empty product equals $1$.",
+      "id": "diagonal-and-empty-dimension",
+      "lean_fragment": "∀ (n : ℕ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0df61e154ba5a32f1a7c720b4935a2efec5395c3",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full unnormalized double sum for two class-preserving subgroups and the proposed real lower bound. A separate pinned TrureTuring declaration refutes the universal proposition by a 45-by-45 block-diagonal Gram matrix.",
+      "credit": "Joseph Malkoun proposed Conjecture D and proved the nested-relations case in Proposition 4.2 of arXiv:2508.13472v3. TrureTuring supplied the formal refutation of the unrestricted conjecture at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The discrete and indiscrete pair recovers Marcus’s permanent analogue of Hadamard’s inequality. Malkoun’s Theorem 4.1 makes Conjecture D a sufficient condition for the tree-amplitude Conjecture C.",
+      "statement": "Let $n$ be a nonnegative integer and let $\\sim_1,\\sim_2$ be two equivalence relations on $[n]=\\{1,\\ldots,n\\}$. For $j=1,2$, let $P_j$ be the group of all permutations $\\sigma$ of $[n]$ such that $\\sigma(i)\\sim_j i$ for every $i\\in[n]$. For a complex Hermitian positive semidefinite $n\\times n$ matrix $H$, define\n\n$$f_{\\sim_1,\\sim_2}(H)=\\sum_{\\sigma_1\\in P_1}\\sum_{\\sigma_2\\in P_2}\\prod_{i=1}^n H_{\\sigma_1(i),\\sigma_2(i)}.$$\n\nDoes the following inequality hold for every such choice of data?\n\n$$\\operatorname{Re}\\bigl(f_{\\sim_1,\\sim_2}(H)\\bigr)\\ge |P_1\\cap P_2|\\prod_{i=1}^n H_{ii}.$$",
+      "title": "Malkoun’s Young subgroup inequality (Conjecture D)"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画两个完整的逐类保持置换子群上的双重和，以及猜想所要求的实部下界。固定的 TrureTuring 声明使用 45 阶分块对角 Gram 矩阵否证这个全称命题。",
+      "credit": "Joseph Malkoun 提出猜想 D，并在 arXiv:2508.13472v3 的命题 4.2 证明等价关系嵌套时的情形。TrureTuring 在提交 60e05b8f00446405fcf3d4251896a4c004852ef7 给出一般情形的形式化否证。",
+      "motivation": "一个离散等价关系与一个全体元素等价的关系给出 Marcus 对 Hadamard 不等式的积和式类比。Malkoun 的定理 4.1 将猜想 D 作为树振幅猜想 C 的充分条件。",
+      "statement": "设 $n$ 为非负整数，$\\sim_1,\\sim_2$ 为 $[n]=\\{1,\\ldots,n\\}$ 上的两个等价关系。对 $j=1,2$，令 $P_j$ 为所有满足 $\\sigma(i)\\sim_j i$（对每个 $i\\in[n]$）的 $[n]$ 上的置换 $\\sigma$ 所成的群。对复 Hermitian 半正定 $n\\times n$ 矩阵 $H$，定义\n\n$$f_{\\sim_1,\\sim_2}(H)=\\sum_{\\sigma_1\\in P_1}\\sum_{\\sigma_2\\in P_2}\\prod_{i=1}^n H_{\\sigma_1(i),\\sigma_2(i)}.$$\n\n对于上述数据的任意选取，下列不等式是否成立？\n\n$$\\operatorname{Re}\\bigl(f_{\\sim_1,\\sim_2}(H)\\bigr)\\ge |P_1\\cap P_2|\\prod_{i=1}^n H_{ii}.$$",
+      "title": "Malkoun 的杨子群不等式（猜想 D）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-033207-F4DB-MalkounYoungSubgroupConjectureD",
+  "review_scope": {
+    "boundary_cases": "At zero dimension there is one empty permutation in each group and in their intersection. The double sum has one term and both empty products equal one. At dimension one both groups are singleton and Hermitian symmetry gives equality.",
+    "correspondence": {
+      "conclusion": "The real part of the complex double sum is at least the cardinality of the subgroup intersection times the product of the real diagonal entries. Hermitian symmetry identifies those real entries with the diagonal entries in the manuscript.",
+      "correspondence": "Relabel paper index i by the element of Fin n with value i−1. This transports the equivalence relations, the subgroups and their intersection, the two permutation sums, and the product over the index set. Lean writes the bound as right-hand side ≤ real part.",
+      "definitions": "The stabilizer of the quotient projection consists of the permutations preserving each equivalence class. The finite sums range over those full subgroups and multiply the entries indexed by their two images of each index.",
+      "hypotheses": "Choose two independent equivalence relations on the same finite index set and a complex Hermitian positive semidefinite matrix on that set. The two Lean implications impose the matrix hypotheses for each such choice.",
+      "reviewer": "site-review-mCURFKc5oPOffcGlnc3UZyYJX91KjfPvVk9CNNkCXR4",
+      "scope": "The target is the positive universal assertion of Conjecture D. Proposition 4.2 covers comparable relations. Theorem 4.1 treats the full conjecture as sufficient for Conjecture C. The later TrureTuring theorem provides a separate refutation of the full assertion.",
+      "source_statement": "Joseph Malkoun states the unrestricted matrix inequality in arXiv:2508.13472v3, §4, Conjecture D, pp. 9–10. The frozen manuscript asks whether the same inequality holds for every choice of the given data."
+    },
+    "dependencies": "The frozen proposition uses Mathlib for finite permutations, the quotient-map stabilizer, finite sums and products, and Hermitian positive semidefinite matrices. The cited refutation is imported by the separate Solution.lean.",
+    "domains": "The dimension ranges over natural numbers. Setoid (Fin n) ranges over all equivalence relations on the finite matrix index set. Each corresponding group is a subgroup of Equiv.Perm (Fin n), and H is complex and square.",
+    "nonvacuity": "For any dimension and any pair of equivalence relations the identity matrix is Hermitian positive semidefinite. The identity permutation belongs to both subgroups, including at dimension zero.",
+    "preparer": "site-publication-0df61e154ba5a32f1a7c720b4935a2efec5395c3",
+    "reviewer": "site-review-mCURFKc5oPOffcGlnc3UZyYJX91KjfPvVk9CNNkCXR4",
+    "source_sha256": "f242300984849fd3bd4a5fa4f88d6346f20dea2d80ff5e87a89112ae8da587e0",
+    "target_digest": "0dc9ff793105342690ae625759a8ba2258c697260e334bfadfb95c91da8d6112"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph Malkoun"
+    ],
+    "locator": "arXiv:2508.13472v3, §4, Conjecture D, printed p. 10 (PDF p. 10). The definition of the groups begins on p. 9.",
+    "path": "README.md",
+    "prior_credit": "Joseph Malkoun posed Conjecture D and proved the nested-equivalence-relation case in Proposition 4.2. TrureTuring refuted the unrestricted conjecture in D5.S3.Quantum.Matrix.MalkounYoungSubgroupConjectureRefutation.result using a 45 × 45 block-diagonal Gram matrix.",
+    "revision": "0df61e154ba5a32f1a7c720b4935a2efec5395c3",
+    "sha256": "f242300984849fd3bd4a5fa4f88d6346f20dea2d80ff5e87a89112ae8da587e0"
+  },
+  "source_digest": "f242300984849fd3bd4a5fa4f88d6346f20dea2d80ff5e87a89112ae8da587e0",
+  "sources": {
+    "README.md": {
+      "sha256": "f242300984849fd3bd4a5fa4f88d6346f20dea2d80ff5e87a89112ae8da587e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\n/-- The full group preserving each class of the given equivalence relation. -/\nnoncomputable def MalkounConjectureD.classPreserving {n : ℕ} (r : Setoid (Fin n)) :\n    Subgroup (Equiv.Perm (Fin n)) :=\n  (MulAction.stabilizer (DomMulAct (Equiv.Perm (Fin n))) (Quotient.mk r)).unop\n\n/-- The double sum over the two permutation groups. -/\nnoncomputable def MalkounConjectureD.crossSum {n : ℕ}\n    (P Q : Subgroup (Equiv.Perm (Fin n))) (H : Matrix (Fin n) (Fin n) ℂ) : ℂ := by\n  classical\n  exact ∑ σ : P, ∑ τ : Q, ∏ i, H (σ.val i) (τ.val i)\n\n/-- Malkoun's Conjecture D for two equivalence relations. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (r₁ r₂ : Setoid (Fin n)) (H : Matrix (Fin n) (Fin n) ℂ),\n    H.IsHermitian → H.PosSemidef →\n      (Nat.card ↥(MalkounConjectureD.classPreserving r₁ ⊓\n        MalkounConjectureD.classPreserving r₂) : ℝ) * (∏ i, (H i i).re) ≤\n        (MalkounConjectureD.crossSum (MalkounConjectureD.classPreserving r₁)\n          (MalkounConjectureD.classPreserving r₂) H).re\n",
+    "state": "preparing",
+    "target_digest": "0dc9ff793105342690ae625759a8ba2258c697260e334bfadfb95c91da8d6112"
+  },
+  "target_id": "proposition"
+}
