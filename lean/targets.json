@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-033207-F4DB-MalkounYoungSubgroupConjectureD",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a nonnegative integer and let $\\sim_1,\\sim_2$ be two equivalence relations on $[n]=\\{1,\\ldots,n\\}$. For $j=1,2$, let $P_j$ be the group of all permutations $\\sigma$ of $[n]$ such that $\\sigma(i)\\sim_j i$ for every $i\\in[n]$. For a complex Hermitian positive semidefinite $n\\times n$ matrix $H$, define\n\n$$f_{\\sim_1,\\sim_2}(H)=\\sum_{\\sigma_1\\in P_1}\\sum_{\\sigma_2\\in P_2}\\prod_{i=1}^n H_{\\sigma_1(i),\\sigma_2(i)}.$$\n\nDoes the following inequality hold for every such choice of data?\n\n$$\\operatorname{Re}\\bigl(f_{\\sim_1,\\sim_2}(H)\\bigr)\\ge |P_1\\cap P_2|\\prod_{i=1}^n H_{ii}.$$",
+          "title": "Malkoun’s Young subgroup inequality (Conjecture D)",
+          "value": "Taking one equivalence relation to be discrete and the other indiscrete recovers Marcus’s permanent analogue of Hadamard’s inequality. Theorem 4.1 gives the conjectured general inequality as a sufficient condition for Malkoun’s tree-amplitude Conjecture C."
+        },
+        "zh": {
+          "statement": "设 $n$ 为非负整数，$\\sim_1,\\sim_2$ 为 $[n]=\\{1,\\ldots,n\\}$ 上的两个等价关系。对 $j=1,2$，令 $P_j$ 为所有满足 $\\sigma(i)\\sim_j i$（对每个 $i\\in[n]$）的 $[n]$ 上的置换 $\\sigma$ 所成的群。对复 Hermitian 半正定 $n\\times n$ 矩阵 $H$，定义\n\n$$f_{\\sim_1,\\sim_2}(H)=\\sum_{\\sigma_1\\in P_1}\\sum_{\\sigma_2\\in P_2}\\prod_{i=1}^n H_{\\sigma_1(i),\\sigma_2(i)}.$$\n\n对于上述数据的任意选取，下列不等式是否成立？\n\n$$\\operatorname{Re}\\bigl(f_{\\sim_1,\\sim_2}(H)\\bigr)\\ge |P_1\\cap P_2|\\prod_{i=1}^n H_{ii}.$$",
+          "title": "Malkoun 的杨子群不等式（猜想 D）",
+          "value": "取一个等价关系为离散关系，另一个为不可分关系，即得到 Marcus 对 Hadamard 不等式的积和式类比。定理 4.1 将这个全称矩阵不等式作为 Malkoun 的树振幅猜想 C 的充分条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joseph Malkoun"
+        ],
+        "locator": "arXiv:2508.13472v3, §4, Conjecture D, printed p. 10 (PDF p. 10). The definition of the groups begins on p. 9.",
+        "path": "README.md",
+        "prior_credit": "Joseph Malkoun posed Conjecture D and proved the nested-equivalence-relation case in Proposition 4.2. TrureTuring refuted the unrestricted conjecture in D5.S3.Quantum.Matrix.MalkounYoungSubgroupConjectureRefutation.result using a 45 × 45 block-diagonal Gram matrix.",
+        "revision": "0df61e154ba5a32f1a7c720b4935a2efec5395c3",
+        "sha256": "f242300984849fd3bd4a5fa4f88d6346f20dea2d80ff5e87a89112ae8da587e0"
+      },
+      "state": "preparing",
+      "target_digest": "0dc9ff793105342690ae625759a8ba2258c697260e334bfadfb95c91da8d6112"
+    }
+  }
 }
