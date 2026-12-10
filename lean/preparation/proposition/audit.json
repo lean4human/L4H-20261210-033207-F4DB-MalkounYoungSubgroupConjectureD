@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 is empty with its unique equivalence relation. Fin 1 has only the unique equivalence relation on a singleton. The inequality is equality at both dimensions.",
+      "clause": "index-and-relations",
+      "conclusion": "For every such input the proposed bound compares the real double sum with the cardinality-weighted real diagonal product.",
+      "definitions": "Each Fin n index of value k corresponds to the paper index k+1. A Setoid supplies precisely a reflexive, symmetric and transitive relation on these indices.",
+      "dependencies": "Mathlib provides Nat for dimensions, Fin n for the finite indices, Setoid for equivalence relations, and Matrix for arrays of complex entries.",
+      "hypotheses": "After choosing the finite index set and the two relations, the matrix must satisfy both Hermitian symmetry and positive semidefiniteness.",
+      "nonvacuity": "Every finite index set has at least the equality equivalence relation, and the identity matrix is a Hermitian positive semidefinite choice for every dimension.",
+      "quantifiers": "The universal binder first chooses a natural dimension, then independently chooses both equivalence relations and the matrix on that index set.",
+      "scope_and_credit": "Section 4 of Malkoun’s paper allows an arbitrary pair of equivalence relations on the same index set. The nested case belongs to the separate Proposition 4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and singleton index sets each have exactly one permutation, which belongs to both stabilizers. The discrete relation gives the identity subgroup in every dimension.",
+      "clause": "class-preserving-permutations",
+      "conclusion": "The two stabilizers give the full permutation domains for the double sum and determine the intersection whose cardinality appears in the bound.",
+      "definitions": "Stabilizing Quotient.mk r means that composing the quotient projection with the permutation fixes that projection. Pointwise equality in the quotient is the relation r between the image and its index.",
+      "dependencies": "Mathlib supplies the domain action, its stabilizer, the unop transfer to the permutation group, and the criterion for quotient equality. The fixed upstream membership lemma records the same equivalence.",
+      "hypotheses": "The membership criterion uses only a setoid and a permutation of the finite indices. The matrix hypotheses govern the bound after the two groups have been constructed.",
+      "nonvacuity": "The identity fixes the projection for any setoid, so each group and its intersection with the other group contain at least the identity.",
+      "quantifiers": "For each of the two relations, a permutation is admitted exactly when the relation holds between the image and the original index at every index.",
+      "scope_and_credit": "Malkoun’s definition in §4 uses all permutations that preserve each equivalence class. His comparable-relations special case is stated separately on p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Hermitian symmetry and positive semidefiniteness hold for the empty matrix. A Hermitian matrix of dimension one has a single real entry, which is nonnegative when it is positive semidefinite.",
+      "clause": "matrix-hypotheses",
+      "conclusion": "The real diagonal product appearing in Lean can be read as the product of the manuscript’s real diagonal entries for matrices with these assumptions.",
+      "definitions": "The matrix is indexed by Fin n in both coordinates with entries in ℂ. Hermitian means equality with the conjugate transpose, which makes each diagonal entry real.",
+      "dependencies": "The target uses Mathlib’s Matrix.IsHermitian, Matrix.PosSemidef and Complex.re. Hermitian symmetry identifies each diagonal entry with its conjugate.",
+      "hypotheses": "Both implications have the stated matrix properties as antecedents. Positive semidefiniteness admits singular matrices and the conditions allow every complex Hermitian matrix satisfying it.",
+      "nonvacuity": "The identity matrix supplies both matrix properties on every finite index set. The zero matrix supplies them even when positive definiteness would fail.",
+      "quantifiers": "The assumptions are imposed on each complex matrix quantified over the same dimension and pair of relations as the finite permutation sum.",
+      "scope_and_credit": "The complex Hermitian positive semidefinite hypothesis is the one used in Malkoun’s Conjecture D. The pinned counterexample supplies the two matrix properties at its witness dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension zero each sum has one index and its inner product is an empty product equal to one. At dimension one the lone term is the diagonal entry.",
+      "clause": "double-permutation-sum",
+      "conclusion": "CrossSum is the same unnormalized scalar as the explicit paper formula. The target then takes its real part to form the left side in the manuscript.",
+      "definitions": "The subgroup element values act as the two permutations. The product uses the first image as row and the second as column, and the double sum is a complex scalar.",
+      "dependencies": "Mathlib’s finite sums over the two subgroup types and finite product over Fin n give the index ranges. The result lies in ℂ before taking its real part.",
+      "hypotheses": "The sum is defined for all complex matrices on the given finite set. Its use in the proposed bound is under the manuscript’s Hermitian and positive semidefinite assumptions.",
+      "nonvacuity": "Both sums include the identity permutation pair. At an identity matrix the summands for equal permutations each have value one.",
+      "quantifiers": "The outer and inner finite sums run independently over the full first and second subgroups, respectively, and the product uses every matrix index.",
+      "scope_and_credit": "Malkoun defines this two-group sum immediately before Conjecture D. The pinned TrureTuring claim uses the unnormalized cross sum for the same two groups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For dimension zero both sides are one. For dimension one the cardinality is one and both sides are the real diagonal entry.",
+      "clause": "real-lower-bound",
+      "conclusion": "Lean writes the proposed lower bound on the left of ≤ and the real part of the cross sum on the right. This is the same direction as the manuscript’s ≥.",
+      "definitions": "Subgroup infimum denotes intersection. Nat.card counts its elements and the cast gives the real cardinality factor. Each H i i is real by Hermitian symmetry, so taking its real part preserves its value.",
+      "dependencies": "Subgroup.inf, finite cardinality, real coercion of a natural number, the finite product and Complex.re supply the real comparison in the frozen target.",
+      "hypotheses": "The inequality is asserted under Hermitian symmetry and positive semidefiniteness for H with independently chosen equivalence relations.",
+      "nonvacuity": "At an identity matrix, a summand is one exactly when its two permutations coincide at every index, giving equality with the intersection cardinality.",
+      "quantifiers": "The manuscript asks whether this bound holds for every eligible dimension, relation pair and complex matrix. The frozen target states exactly that universal assertion.",
+      "scope_and_credit": "Joseph Malkoun posed the universal inequality in Conjecture D. Theorem 4.1 gives its implication to Conjecture C, Proposition 4.2 proves the nested case, and the pinned TrureTuring result refutes the universal inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index type Fin 0, its two singleton permutation subgroups, the singleton intersection and the empty product realize the frozen convention directly.",
+      "clause": "diagonal-and-empty-dimension",
+      "conclusion": "For zero dimension the double sum is one and the intersection cardinality times the diagonal product is one, so the frozen inequality holds with equality.",
+      "definitions": "Hermitian matrix symmetry yields each diagonal entry equal to its own conjugate. The permutations of the empty index set form a singleton, and the finite empty product is the multiplicative identity.",
+      "dependencies": "The zero case uses Fin 0 and the finite product and permutation conventions of Mathlib. Hermitian symmetry justifies the real diagonal factors at every dimension.",
+      "hypotheses": "The diagonal assertion follows from Hermitian symmetry. The empty data satisfy the two matrix properties and realize both stabilizers through their unique permutation.",
+      "nonvacuity": "The zero-dimensional matrix has its unique entry function on the empty product of index sets. The identity permutation still gives one summand in each permutation sum.",
+      "quantifiers": "The natural-number dimension binder includes zero. The stated empty-dimension convention applies to the unique empty index data within the same universal proposition.",
+      "scope_and_credit": "The frozen manuscript spells out the empty convention and real diagonal reading. Even under a positive-dimension reading of the paper, adjoining zeroth dimension preserves the truth of the universal conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9826fc63e7a7ccb4290c323a531a1461a0afa6f4b98ee2275225314fb99b9c68",
+  "repository": "lean4human/L4H-20261210-033207-F4DB-MalkounYoungSubgroupConjectureD",
+  "reviewer_operation": "site-review-mCURFKc5oPOffcGlnc3UZyYJX91KjfPvVk9CNNkCXR4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I matched every mathematical obligation in the frozen manuscript to the v3 paper and the frozen target. The dimension and two equivalence relations range universally, and their full class-preserving subgroups index the independent permutation sums. The complex matrix satisfies both Hermitian symmetry and positive semidefiniteness. The lower bound uses the real part, the exact intersection cardinality, and the same diagonal product. Hermitian symmetry and the empty-dimensional equality justify the explicit manuscript conventions. Proposition 4.2 and Theorem 4.1 record a special case and an implication outside the target obligations.",
+  "source_digest": "f242300984849fd3bd4a5fa4f88d6346f20dea2d80ff5e87a89112ae8da587e0",
+  "target_id": "proposition"
+}
